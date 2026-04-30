@@ -11,11 +11,26 @@ const db = new pg.Client({
     database: 'booknotes',
     port: 5432
 });
+
+// app.use(vie)
 db.connect();
 app.use(bodyParser.urlencoded({extended: true}));
 
-app.get("/", (req, res) => {
-    res.render("index");
+async function getAllBooks(){
+    try{
+        const query = "SELECT l.id, b.* FROM library l JOIN book b ON l.book_id = b.id"
+        const books = await db.query(query);
+        // console.log(books.rows);
+        return books.rows;
+    }catch(error){
+        console.log('Error obtaining books in function getAllBooks', error);
+    }
+}
+
+
+app.get("/", async(req, res) => {
+    const books = await getAllBooks();
+    res.render("index.ejs", { books: books });
 })
 
 

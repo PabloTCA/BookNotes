@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BOOK NOTES</title>
+</head>
+<body>
+  <h1>BOOK NOTES</h1>
+  <h3>By Hato</h3>
+
+  <%for(let i = 0; i < books.length; i++) { %>
+      <% const formattedDate = new Date(books[i].date_readed).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+      });
+      %>
+  <h1><%= books[i].id %> - <%= books[i].title %></h1>
+  <h2><%= books[i].rating %> </h2>
+  <h3><%= formattedDate %></h3>
+  <p><%= books[i].notes %></p>
+  <% } %>
+
+</body>
+</html>
