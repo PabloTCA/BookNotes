@@ -7,19 +7,43 @@
 <body>
   <h1>BOOK NOTES</h1>
   <h3>By Hato</h3>
+  <form method="get" action="/">
+      <div>
+          Sort by:
+          <select name="sort" onchange="this.form.submit()">
+              <option value="" <%= !locals.sort ? 'selected' : '' %>>Default</option>
+              <option value="bestRated" <%= locals.sort === 'bestRated' ? 'selected' : '' %>>Best Rated</option>
+              <option value="lessRated" <%= locals.sort === 'lessRated' ? 'selected' : '' %>>Less Rated</option>
+              <option value="newest" <%= locals.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+              <option value="oldest" <%= locals.sort === 'oldest' ? 'selected' : ''%>>Oldest</option>
+          </select>
+      </div>
+      <%for(let i = 0; i < books.length; i++) { %>
+          <% const formattedDate = new Date(books[i].date_readed).toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric'
+          });
+          %>
+          <h1><%= books[i].id %> - <%= books[i].title %></h1>
+          <img src="https://covers.openlibrary.org/b/isbn/<%=books[i].isbn%>-M.jpg" alt="Book cover">
+          <h2><%= books[i].rating %> </h2>
+          <h3><%= formattedDate %></h3>
+          <p><%= books[i].notes %></p>
+      <% } %>
+  </form>
 
-  <%for(let i = 0; i < books.length; i++) { %>
-      <% const formattedDate = new Date(books[i].date_readed).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric'
-      });
-      %>
-  <h1><%= books[i].id %> - <%= books[i].title %></h1>
-  <h2><%= books[i].rating %> </h2>
-  <h3><%= formattedDate %></h3>
-  <p><%= books[i].notes %></p>
-  <% } %>
-
+<hr/>
+<h2>Insert a new book</h2>
+<form method="POST" action="/add">
+    <input type="text" name="title" placeholder="Title">
+    <input type="text" name="author" placeholder="Author">
+    <input type="number" name="rating" placeholder="Rating">
+    <input type="date" name="date_readed">
+    <input type="text" name="ISBN" placeholder="International Standard Book Number">
+    <textarea name="notes" placeholder="Notes"></textarea>
+    <textarea name="review" placeholder="Review"></textarea>
+    <input type="submit">
+</form>
 </body>
 </html>
