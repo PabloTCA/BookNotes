@@ -6,7 +6,7 @@
 </head>
 <body>
   <h1>BOOK NOTES</h1>
-  <h3>By Hato</h3>
+<button type="button" ><a href="/new">Add a new book</a></button>
   <form method="get" action="/">
       <div>
           Sort by:
@@ -18,32 +18,29 @@
               <option value="oldest" <%= locals.sort === 'oldest' ? 'selected' : ''%>>Oldest</option>
           </select>
       </div>
-      <%for(let i = 0; i < books.length; i++) { %>
-          <% const formattedDate = new Date(books[i].date_readed).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric'
-          });
-          %>
-          <h1><%= books[i].id %> - <%= books[i].title %></h1>
-          <img src="https://covers.openlibrary.org/b/isbn/<%=books[i].isbn%>-M.jpg" alt="Book cover">
-          <h2><%= books[i].rating %> </h2>
-          <h3><%= formattedDate %></h3>
-          <p><%= books[i].notes %></p>
-      <% } %>
   </form>
 
+      <%for(let i = 0; i < books.length; i++) { %>
+
+          <article>
+              <h2><a href="/book/<%= books[i].id %>"><%= books[i].title %></a></h2>
+              <img src="https://covers.openlibrary.org/b/isbn/<%=books[i].isbn%>-M.jpg" alt="Book cover">
+              <p>My Rating for this book: <%= books[i].rating %> </p>
+              <p>Author - <%= books[i].author %></p>
+              <p><%= books[i].date_readed %></p>
+              <p><%= books[i].review %></p>
+              <p><%= books[i].notes %></p>
+              <form method="POST" action="/delete/<%= books[i].id %>">
+                  <input type="hidden" name="id">
+                  <button type="submit">Delete</button>
+              </form>
+              <button type="button" ><a href="/edit/<%= books[i].id %>">Edit</a></button>
+
+          </article>
+
+      <% } %>
+
+
 <hr/>
-<h2>Insert a new book</h2>
-<form method="POST" action="/add">
-    <input type="text" name="title" placeholder="Title">
-    <input type="text" name="author" placeholder="Author">
-    <input type="number" name="rating" placeholder="Rating">
-    <input type="date" name="date_readed">
-    <input type="text" name="ISBN" placeholder="International Standard Book Number">
-    <textarea name="notes" placeholder="Notes"></textarea>
-    <textarea name="review" placeholder="Review"></textarea>
-    <input type="submit">
-</form>
 </body>
 </html>

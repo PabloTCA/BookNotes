@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit</title>
+</head>
+<body>
+<form method="post" action="/edit/<%= book.id %>">
+    <input type="text" name="title" value="<%= book.title %>">
+    <input type="text" name="author" value="<%= book.author %>">
+    <input type="number" name="rating" value="<%= book.rating%>">
+    <input type="date" name="date_readed" value="<%= book.date_readed %>">
+    <input type="text" name="isbn" value="<%= book.isbn %>">
+    <textarea name="notes"><%= book.notes%></textarea>
+    <textarea name="review"><%= book.review%></textarea>
+    <input type="submit">
+</form>
+</body>
+</html>
