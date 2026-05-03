@@ -14,7 +14,7 @@ const db = new pg.Client({
     port: process.env.DB_PORT
 });
 
-// app.use(vie)
+app.use(express.static("public"));
 db.connect();
 app.use(bodyParser.urlencoded({extended: true}));
 

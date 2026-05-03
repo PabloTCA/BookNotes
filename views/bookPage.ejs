@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title><%= book.title %></title>
+<%- include('partials/header.ejs') -%>
+
+
     <h1><%= book.title %></h1>
-</head>
-<body>
 
 <form></form>
 <article>
@@ -19,10 +15,7 @@
         <input type="hidden" name="id" value="<%= book.id %>">
         <button type="submit">Delete</button>
     </form>
-    <button type="button" ><a href="/edit/<%= book.id %>">Edit</a></button>
+    <button type="button" onclick="window.location.href='/edit/<%= book.id %>'">Edit</button>
 </article>
 
-
-
-</body>
-</html>
+<%- include('partials/footer.ejs') -%>

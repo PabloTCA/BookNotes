@@ -1,12 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>BOOK NOTES</title>
-</head>
-<body>
-  <h1>BOOK NOTES</h1>
-<button type="button" ><a href="/new">Add a new book</a></button>
+<%- include('partials/header.ejs') -%>
+
+<button type="button" onclick="window.location.href='/new'">Add a new book</button>
   <form method="get" action="/">
       <div>
           Sort by:
@@ -34,13 +28,14 @@
                   <input type="hidden" name="id">
                   <button type="submit">Delete</button>
               </form>
-              <button type="button" ><a href="/edit/<%= books[i].id %>">Edit</a></button>
+
+              <button type="button" onclick="window.location.href='/edit/<%= books[i].id %>'">Edit</button>
+
+
 
           </article>
 
       <% } %>
 
 
-<hr/>
-</body>
-</html>
+<%- include('partials/footer.ejs') -%>

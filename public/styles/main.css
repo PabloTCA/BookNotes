@@ -1,0 +1,43 @@
+nav{
+    padding: 20px;
+    margin: 0;
+    background-color: #FFF9F5;
+}
+.navbar-button{
+    background-color: #7B4F35;
+    color: #FFF9F5;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.navbar-button:hover{
+    background-color: #5E3A27;
+}
+html{
+    margin: 0;
+    padding: 0;
+    background-color: #F6F2EE;
+    color: #32261E;
+}
+button{
+    background-color: #DCC9B6;
+    color: #3A2418;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover{
+    background-color: #C8B29D;
+}
+a{
+    color: #5E3A27;
+}
+a:hover{
+    color: #3A2418;
+}
