@@ -1,21 +1,20 @@
 <%- include('partials/header.ejs') -%>
 
-
+<div class="container">
     <h1><%= book.title %></h1>
 
-<form></form>
-<article>
-    <img src="https://covers.openlibrary.org/b/isbn/<%=book.isbn%>-L.jpg" alt="Book cover">
-    <p>My Rating for this book: <%= book.rating %> </p>
-    <p>Author - <%= book.author %></p>
-    <p><%= book.date_readed %></p>
-    <p><%= book.review %></p>
-    <p><%= book.notes %></p>
-    <form method="POST" action="/delete">
-        <input type="hidden" name="id" value="<%= book.id %>">
-        <button type="submit">Delete</button>
-    </form>
-    <button type="button" onclick="window.location.href='/edit/<%= book.id %>'">Edit</button>
-</article>
-
+    <article>
+        <img src="https://covers.openlibrary.org/b/isbn/<%=book.isbn%>-L.jpg" alt="Book cover">
+        <p>My Rating for this book: <%= book.rating %> </p>
+        <p>Author - <%= book.author %></p>
+        <p><%= book.date_readed %></p>
+        <p class="book-text"><%= book.review %></p>
+        <p class="book-text"><%= book.notes %></p>
+        <form method="POST" action="/delete">
+            <input type="hidden" name="id" value="<%= book.id %>">
+            <button type="submit">Delete</button>
+        </form>
+        <button type="button" onclick="window.location.href='/edit/<%= book.id %>'">Edit</button>
+    </article>
+</div>
 <%- include('partials/footer.ejs') -%>

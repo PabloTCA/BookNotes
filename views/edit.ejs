@@ -1,13 +1,24 @@
 <%- include('partials/header.ejs') -%>
+<div class="container edit">
+    <form class="add-new" method="post" action="/edit/<%= book.id %>">
+        <div class="edit-form">
+            <h2>Book Title</h2>
+            <input class="book-input" type="text" name="title" value="<%= book.title %>">
+            <h2>Book Author</h2>
+            <input class="book-input" type="text" name="author" value="<%= book.author %>">
+            <h2>Book Rating</h2>
+            <input class="book-input" type="number" name="rating" value="<%= book.rating%>">
+            <h2>Date Read</h2>
+            <input class="book-input" type="date" name="date_readed" value="<%= book.date_readed %>">
+            <h2>International Standard Book Number</h2>
+            <input class="book-input" type="text" name="isbn" value="<%= book.isbn %>">
+            <h2>Notes</h2>
+            <textarea class="edit-text" name="notes"><%= book.notes%></textarea>
+            <h2>Review</h2>
+            <textarea class="edit-text" name="review"><%= book.review%></textarea>
+            <button type="submit">Submit</button>
+        </div>
 
-<form method="post" action="/edit/<%= book.id %>">
-    <input type="text" name="title" value="<%= book.title %>">
-    <input type="text" name="author" value="<%= book.author %>">
-    <input type="number" name="rating" value="<%= book.rating%>">
-    <input type="date" name="date_readed" value="<%= book.date_readed %>">
-    <input type="text" name="isbn" value="<%= book.isbn %>">
-    <textarea name="notes"><%= book.notes%></textarea>
-    <textarea name="review"><%= book.review%></textarea>
-    <button type="submit">Submit</button>
-</form>
+    </form>
+</div>
 <%- include('partials/footer.ejs') -%>

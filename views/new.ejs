@@ -1,15 +1,25 @@
 <%- include('partials/header.ejs') -%>
+<div class="container">
+    <h1>Insert a new book</h1>
+    <form method="POST" action="/add">
 
-<h1>Insert a new book</h1>
-<form method="POST" action="/add">
-    <input type="text" name="title" placeholder="Title">
-    <input type="text" name="author" placeholder="Author">
-    <input type="number" name="rating" placeholder="Rating">
-    <input type="date" name="date_readed">
-    <input type="text" name="isbn" placeholder="International Standard Book Number">
-    <textarea name="notes" placeholder="Notes"></textarea>
-    <textarea name="review" placeholder="Review"></textarea>
-    <button type="submit">Submit</button>
-</form>
-
+        <div class="Add-form">
+            <h2>Book Title</h2>
+            <input class="book-input" type="text" name="title" placeholder="Title">
+            <h2>Book Author</h2>
+            <input class="book-input" type="text" name="author" placeholder="Author">
+            <h2>Book Rating</h2>
+            <input class="book-input" type="number" name="rating" placeholder="Rating">
+            <h2>Date Read</h2>
+            <input class="book-input" type="date" name="date_read">
+            <h2>International Standard Book Number</h2>
+            <input class="book-input" type="text" name="isbn" placeholder="International Standard Book Number">
+            <h2>Notes</h2>
+            <textarea class="edit-text" name="notes" placeholder="Add your Notes Here"></textarea>
+            <h2>Review</h2>
+            <textarea class="edit-text" name="review" placeholder="Add your Review Here"></textarea>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+    </div>
 <%- include('partials/footer.ejs') -%>
