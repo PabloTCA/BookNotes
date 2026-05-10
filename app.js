@@ -117,6 +117,7 @@ app.post("/add", async(req,res)=> {
         res.redirect('/');
     }
 });
+//Declaring the deletion route - This route send a Delete query to the DB
 app.post("/delete/:id", async(req, res) => {
    try{
        const bookId = req.params.id;
@@ -130,6 +131,7 @@ app.post("/delete/:id", async(req, res) => {
        res.status(500).send('Internal Server Error');
    }
 });
+//This route generate the editing page where all the inputs and information about that books is visualized
 app.get("/edit/:id", async(req, res) => {
     try{
         const bookId = req.params.id;
@@ -147,6 +149,7 @@ app.get("/edit/:id", async(req, res) => {
         res.status(500).send('Internal Server Error');
     }
 });
+//This is the POST Route where the UPDATE command is send to the DB
 app.post("/edit/:id", async(req, res) => {
     try{
         const bookId = req.params.id;
